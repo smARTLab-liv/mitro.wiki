@@ -38,13 +38,52 @@ And finally add the new resolution by creating the file "/usr/share/X11/xorg.con
 
 Reboot, and now you can select this resolution using the control panel.
 
+### Install some useful/required software
+
+Install Skype from www.skype.com.
+
+    sudo apt-get update
+    sudo apt-get install openssh-server chrony emacs python-setuptools xautomation
+    sudo easy_install pip
+    sudu pip install netifaces python-wifi psutil cherrypy ws4py skype4py pysensors
+
+Install OpenUPS:
+
+    sudo apt-get install nut
+
+Add the following to /etc/nut/ups.conf:
+
+    [openups]
+        driver = usbhid-ups
+        port = auto
+        desc = "OpenUPS"
+
+And comment out the line "maxretry = 3".
+
+Try if it works:
+
+    sudo upsdrvctl start
+
+Then, edit /etc/nut/nut.conf such that the last line reads
+
+    MODE=standalone
+
+Finally, run
+
+    sudo service nut start
+
+or reboot if that fails. Afterwards, see if everything works by trying
+
+    sudo upsc openups@localhost
+
+
 ## Install ROS Indigo
 
 Follow the instructions on [ROS.org](http://wiki.ros.org/indigo/Installation/Ubuntu) to install ros-indigo-desktop-full.
 
 Also install the following packages:
 
-    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial
+    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial ros-indigo-joystick-drivers ros-indigo-urg-node ros-indigo-openni2-*
 
 Then, create a ROS workspace and get the MITRO code:
 
@@ -67,9 +106,19 @@ Add the following to your .bashrc for convenience:
         export ROS_MASTER_URI=http://$1:11311
     }
 
-Finally, source your new .bashrc and compile the code (might need two runs..)
+Finally, source your new .bashrc and compile the code (might need two runs because .bashrc should be sourced in between):
 
     cd ~/ros_ws
+    catkin_make
     . ~/.bashrc
     catkin_make
 
+## Setup ROS related stuff
+
+### UDEV rules
+
+Copy the UDEV rules in mitro_bringup and mitro_multicam to /etc/udev/rules.d/ and restart.
+
+### Daemons
+
+[TODO]
