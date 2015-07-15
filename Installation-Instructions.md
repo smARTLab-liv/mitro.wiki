@@ -42,6 +42,8 @@ Reboot, and now you can select this resolution using the control panel.
 
 Install Skype from www.skype.com.
 
+Install additional software:
+
     sudo apt-get update
     sudo apt-get install openssh-server chrony emacs python-setuptools xautomation
     sudo easy_install pip
@@ -83,15 +85,14 @@ Follow the instructions on [ROS.org](http://wiki.ros.org/indigo/Installation/Ubu
 
 Also install the following packages:
 
-    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial ros-indigo-joystick-drivers ros-indigo-urg-node ros-indigo-openni2-*
+    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial-arduino ros-indogo-rosserial ros-indigo-joystick-drivers ros-indigo-urg-node ros-indigo-openni2-*
 
 Then, create a ROS workspace and get the MITRO code:
 
-    mkdir ~/ros_ws
-    cd ~/ros_ws
-    git clone https://github.com/smARTLab-liv/mitro.git src
-    cd src
+    mkdir -p ~/ros_ws/src
+    cd ~/ros_ws/src
     catkin_init_workspace
+    git clone https://github.com/smARTLab-liv/mitro.git   
 
 Add the following to your .bashrc for convenience:
 
@@ -122,3 +123,13 @@ Copy the UDEV rules in mitro_bringup and mitro_multicam to /etc/udev/rules.d/ an
 ### Daemons
 
 [TODO]
+
+### Compiling msg headers for arduino
+
+In case something changes in the mitro_sonar msg code, new headers need to be generated and recompiled for arduino:
+
+    cd [wherever arduino/libraries is]
+    rm -rf ros_lib
+    rosrun rosserial_arduino make_libraries.py . mitro_sonar
+
+Don't forget to recompile and upload the arduino code using this new library.
