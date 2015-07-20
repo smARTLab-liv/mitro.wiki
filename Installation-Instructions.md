@@ -107,11 +107,11 @@ Add the following to your .bashrc for convenience:
         export ROS_MASTER_URI=http://$1:11311
     }
 
-Finally, source your new .bashrc and compile the code (might need two runs because .bashrc should be sourced in between):
+Finally, source your new .bashrc and compile the code (might need two runs because the compiler has a hard time figuring out in which order to compile things):
 
     cd ~/ros_ws
-    catkin_make
     . ~/.bashrc
+    catkin_make
     catkin_make
 
 ## Setup ROS related stuff
@@ -133,3 +133,22 @@ In case something changes in the mitro_sonar msg code, new headers need to be ge
     rosrun rosserial_arduino make_libraries.py . mitro_sonar
 
 Don't forget to recompile and upload the arduino code using this new library.
+
+### Setting up the PS3 joystick
+
+Uncomment and change the following line in /etc/bluetooth/main.conf:
+
+    DisablePlugins = input
+
+[Pair the PS3 controller] (http://wiki.ros.org/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) and install the daemon:
+
+    roscd mitro_bringup
+    sudo cp udev/73-joy-aliases.rules /etc/udev/rules.d/
+    sudo service udev restart
+    sudo cp daemons/ps3joy /etc/init.d/
+    sudo update-rc.d ps3joy defaults 99 99
+    sudo service ps3joy start
+
+And test this using:
+
+    sudo jstest /dev/input/ps3joy
