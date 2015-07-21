@@ -85,7 +85,7 @@ Follow the instructions on [ROS.org](http://wiki.ros.org/indigo/Installation/Ubu
 
 Also install the following packages:
 
-    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial-arduino ros-indogo-rosserial ros-indigo-joystick-drivers ros-indigo-urg-node ros-indigo-openni2-*
+    sudo apt-get install ros-indigo-navigation ros-indigo-rosserial-arduino ros-indogo-rosserial ros-indigo-joystick-drivers ros-indigo-hokuyo-node ros-indigo-openni2-*
 
 Then, create a ROS workspace and get the MITRO code:
 
