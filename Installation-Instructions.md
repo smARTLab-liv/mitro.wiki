@@ -142,15 +142,6 @@ Uncomment and change the following line in /etc/bluetooth/main.conf:
 
     DisablePlugins = input
 
-[Pair the PS3 controller] (http://wiki.ros.org/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) and install the daemon:
+[Install the sixad driver](https://help.ubuntu.com/community/Sixaxis) and make sure it auto-starts at boot:
 
-    roscd mitro_bringup
-    sudo cp udev/73-joy-aliases.rules /etc/udev/rules.d/
-    sudo service udev restart
-    sudo cp daemons/ps3joy /etc/init.d/
-    sudo update-rc.d ps3joy defaults 99 99
-    sudo service ps3joy start
-
-And test this using:
-
-    sudo jstest /dev/input/ps3joy
+    sudo sixad --boot-yes
