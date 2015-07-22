@@ -78,6 +78,11 @@ or reboot if that fails. Afterwards, see if everything works by trying
 
     sudo upsc openups@localhost
 
+Finally, install the PyNUT wrapper for NUT:
+
+    sudo mkdir /usr/share/python-support/python-pynut
+    sudo wget -p /usr/share/python-support/python-pynut/ https://raw.githubusercontent.com/networkupstools/nut/master/scripts/python/module/PyNUT.py
+
 
 ## Install ROS Indigo
 
