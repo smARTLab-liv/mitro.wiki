@@ -103,11 +103,10 @@ Add the following to your .bashrc for convenience:
     
     export PATH=$HOME/bin:$PATH
     export ROS_WORKSPACE=$HOME/ros_ws/src
-    
-    alias 'rviz'='rosrun rviz rviz'
-    function ros {
-        export ROS_MASTER_URI=http://$1:11311
-    }
+
+or alternatively copy over the entire prepared .bashrc:
+
+    cp ~/ros_ws/src/mitro/mitro/mitro_bringup/scripts/.bashrc ~/.bashrc
 
 Finally, source your new .bashrc and compile the code (might need two runs because the compiler has a hard time figuring out in which order to compile things):
 
@@ -125,6 +124,15 @@ Copy the UDEV rules in mitro_bringup and mitro_multicam to /etc/udev/rules.d/ an
 ### Daemons
 
 [TODO]
+
+### Scripts
+
+Copy the mitro_test script and make sure it is in your path. If you use the provided .bashrc it will be!
+
+    roscd mitro_bringup
+    mkdir ~/bin
+    cp scripts/bin/mitro_test ~/bin/
+    
 
 ### Compiling msg headers for arduino
 
