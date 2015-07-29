@@ -89,12 +89,13 @@ Also install the following packages:
 
     sudo apt-get install ros-indigo-navigation ros-indigo-rosserial-arduino ros-indogo-rosserial ros-indigo-joystick-drivers ros-indigo-hokuyo-node ros-indigo-openni2-* ros-indigo-teleop-twist-keyboard
 
-Then, create a ROS workspace and get the MITRO code:
+Then, create a ROS workspace and get the MITRO and RoboClaw code:
 
     mkdir -p ~/ros_ws/src
     cd ~/ros_ws/src
     catkin_init_workspace
-    git clone https://github.com/smARTLab-liv/mitro.git   
+    git clone https://github.com/smARTLab-liv/mitro.git
+    git clone https://github.com/richardw347/roboclaw_driver.git
 
 Add the following to your .bashrc for convenience:
 
