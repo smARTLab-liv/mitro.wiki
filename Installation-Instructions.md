@@ -87,7 +87,7 @@ Additionally, install [this python wrapper for NUT](https://github.com/rshipp/py
     sudo m-a prepare
     sudo m-a update
     sudo m-a a-i v4l2loopback
-    sudo modprobe v4l2loopback video_nr=2
+    sudo modprobe v4l2loopback video_nr=10
 
 To auto load the driver on boot add the following to /etc/modules:
 
