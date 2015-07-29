@@ -38,18 +38,18 @@ And finally add the new resolution by creating the file "/usr/share/X11/xorg.con
 
 Reboot, and now you can select this resolution using the control panel.
 
-### Install some useful/required software
+### Install Skype
 
 Install Skype from www.skype.com.
 
-Install additional software:
+### Install additional software
 
     sudo apt-get update
     sudo apt-get install openssh-server chrony emacs python-setuptools xautomation
     sudo easy_install pip
     sudu pip install netifaces python-wifi psutil cherrypy ws4py skype4py pysensors
 
-Install OpenUPS:
+### Install OpenUPS
 
     sudo apt-get install nut
 
@@ -80,6 +80,22 @@ or reboot if that fails. Afterwards, see if everything works by trying
 
 Additionally, install [this python wrapper for NUT](https://github.com/rshipp/python-nut2/).
 
+### Install v4l2loopback
+
+    sudo apt-get install v4l2loopback*
+    sudo apt-get install module-assistant
+    sudo m-a prepare
+    sudo m-a update
+    sudo m-a a-i v4l2loopback
+    sudo modprobe v4l2loopback video_nr=2
+
+To auto load the driver on boot add the following to /etc/modules:
+
+    v4l2loopback video_nr=10
+
+and, for some unknown reason, also to /etc/rc.local:
+
+    modprobe v4l2loopback video_nr=10
 
 ## Install ROS Indigo
 
@@ -126,10 +142,13 @@ Copy the UDEV rules in mitro_bringup and mitro_multicam to /etc/udev/rules.d/ an
 
 Copy the DAEMON scripts and make them auto-start on boot:
 
-    roscd mitro_bringup/daemons
-    sudo cp * /etc/init.d/
+    roscd mitro_bringup
+    sudo cp daemons/* /etc/init.d/
     sudo update-rc.d mitro_roscore defaults
     sudo update-rc.d mitro_bringup defaults
+    roscd mitro_multicam
+    sudo cp daemon/multicam /etc/init.d
+    sudo update-rc.d multicam defaults
 
 Usage:
 
