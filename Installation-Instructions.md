@@ -123,7 +123,16 @@ Copy the UDEV rules in mitro_bringup and mitro_multicam to /etc/udev/rules.d/ an
 
 ### Daemons
 
-[TODO]
+Copy the DAEMON scripts and make them auto-start on boot:
+
+    roscd mitro_bringup/daemons
+    sudo cp * /etc/init.d/
+    sudo update-rc.d mitro_roscore defaults
+    sudo update-rc.d mitro_bringup defaults
+
+Usage:
+
+    sudo service [mitro_roscore|mitro_bringup] [start|stop]
 
 ### Scripts
 
