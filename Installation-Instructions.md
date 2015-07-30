@@ -147,12 +147,15 @@ Copy the DAEMON scripts and make them auto-start on boot:
     sudo update-rc.d mitro_roscore defaults
     sudo update-rc.d mitro_bringup defaults
     roscd mitro_multicam
-    sudo cp daemon/multicam /etc/init.d
-    sudo update-rc.d multicam defaults
+    sudo cp daemon/mitro_multicam /etc/init.d
+    sudo update-rc.d mitro_multicam defaults
+    roscd mitro_webcontrol
+    sudo cp daemon/mitro_webcontrol /etc/init.d
+    sudo update-rc.d mitro_webcontrol defaults
 
 Usage:
 
-    sudo service [mitro_roscore|mitro_bringup] [start|stop]
+    sudo service [daemon_name] [start|stop]
 
 ### Scripts
 
@@ -182,3 +185,12 @@ Uncomment and change the following line in /etc/bluetooth/main.conf:
 [Install the sixad driver](https://help.ubuntu.com/community/Sixaxis) and make sure it auto-starts at boot:
 
     sudo sixad --boot-yes
+
+### Setting up Skype for webcontrol
+
+Login using the username smartlab-mitro. Set the video device to /dev/video10, and make sure that Skype automatically starts and logs in on boot. Also change the settings such that video is automatically started for everyone, and accepted from everyone. The first time you run webcontrol using:
+
+    roscd mitro_webcontrol
+    ./start.sh
+
+a popup in Skype will ask you to allow Skype4py to interact with Skype, click yes and always. That's it!
