@@ -103,7 +103,7 @@ Follow the instructions on [ROS.org](http://wiki.ros.org/indigo/Installation/Ubu
 
 Also install the following packages:
 
-    sudo apt-get install ros-indigo-navigation ros-indigo-slam-gmapping ros-indigo-rosserial-arduino ros-indogo-rosserial ros-indigo-joystick-drivers ros-indigo-hokuyo-node ros-indigo-openni2-* ros-indigo-teleop-twist-keyboard
+    sudo apt-get install ros-indigo-navigation ros-indigo-slam-gmapping ros-indigo-rosserial-arduino ros-indigo-rosserial ros-indigo-joystick-drivers ros-indigo-hokuyo-node ros-indigo-openni2-* ros-indigo-teleop-twist-keyboard
 
 Then, create a ROS workspace and get the MITRO and RoboClaw code:
 
