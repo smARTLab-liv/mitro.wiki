@@ -2,6 +2,15 @@ Following is general information on how to operate MITRO for various tasks.
 
 ## Start-up
 
+For now.. needs updating!
+
+    sudo service mitro_bringup start
+    sudo service mitro_multicam start
+    sudo service mitro_webcontrol start
+
+In a browser go to mitro:8080.
+
+
 ## Telepresence
 
 ## Mapping
